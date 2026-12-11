@@ -9,17 +9,13 @@ const RAW = "https://raw.githubusercontent.com/ABDULMUNAFZ/ABDULMUNAFZ/output";
 
 const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-function card({ name, alt, tooltip, detail }) {
-  // GitHub blocks scripts in profile READMEs. Native <details> keeps every card
-  // interactive in the profile itself instead of sending visitors to another page.
-  const title = attr([...tooltip.filter(Boolean), "Click to expand this section here."].join("\n"));
-  return `<details>
-<summary>
+function card({ name, alt, tooltip }) {
+  // Render cards directly: GitHub adds an unavoidable disclosure triangle to
+  // <summary> elements, which is distracting before every profile section.
+  const title = attr(tooltip.filter(Boolean).join("\n"));
+  return `<p align="center">
 <img width="100%" alt="${attr(alt)}" title="${title}" src="${RAW}/${name}-dark.svg" />
-</summary>
-
-${detail}
-</details>
+</p>
 
 <br/>
 `;
@@ -74,6 +70,11 @@ const cards = [
 ];
 
 const readme = `<img src="./assets/hero-buildathon.svg" width="100%" alt="Abdul Munaf Z — front-end engineer building interfaces that see, think and speak" />
+
+<p align="center">
+  <img src="./koi/koi.gif" width="256" alt="A koi generated from Abdul Munaf Z's public GitHub activity" />
+</p>
+<p align="center"><sub>My koi evolves with my public GitHub activity.</sub></p>
 
 <p align="center">
   <a href="https://www.abdulmunaf.in/"><img src="https://img.shields.io/badge/Portfolio-abdulmunaf.in-1B1B1B?style=flat-square&logo=googlechrome&logoColor=white&labelColor=FF4A1C" alt="Portfolio" /></a>
