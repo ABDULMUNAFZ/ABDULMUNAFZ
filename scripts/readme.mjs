@@ -76,11 +76,6 @@ const cards = [
 const readme = `<img src="./assets/hero-buildathon.svg" width="100%" alt="Abdul Munaf Z — front-end engineer building interfaces that see, think and speak" />
 
 <p align="center">
-  <img src="./koi/koi.gif" width="256" alt="A koi generated from Abdul Munaf Z's public GitHub activity" />
-</p>
-<p align="center"><sub>My koi evolves with my public GitHub activity.</sub></p>
-
-<p align="center">
   <a href="https://www.abdulmunaf.in/"><img src="https://img.shields.io/badge/Portfolio-abdulmunaf.in-1B1B1B?style=flat-square&logo=googlechrome&logoColor=white&labelColor=FF4A1C" alt="Portfolio" /></a>
   <a href="https://github.com/ABDULMUNAFZ"><img src="https://img.shields.io/badge/GitHub-ABDULMUNAFZ-1B1B1B?style=flat-square&logo=github&logoColor=white&labelColor=2E2E2E" alt="GitHub" /></a>
   <a href="https://linkedin.com/in/abdul-munaf-z-6380a8251"><img src="https://img.shields.io/badge/LinkedIn-Abdul_Munaf_Z-1B1B1B?style=flat-square&logo=linkedin&logoColor=white&labelColor=0A66C2" alt="LinkedIn" /></a>
