@@ -2,10 +2,10 @@ name: Validate profile
 
 on:
   pull_request:
-    paths: ["scripts/**", "data/**", "README.md", ".github/workflows/validate-profile.yml"]
+    paths: ["scripts/**", "data/**", "assets/**", "README.md", ".github/workflows/**"]
   push:
     branches: [main]
-    paths: ["scripts/**", "data/**", "README.md", ".github/workflows/validate-profile.yml"]
+    paths: ["scripts/**", "data/**", "assets/**", "README.md", ".github/workflows/validate-profile.yml"]
 
 permissions:
   contents: read
@@ -19,14 +19,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run regression tests
+      - name: Rebuild offline from the committed data
+        run: node scripts/build.mjs --offline
+      - name: README and tiles must match their source
+        run: git diff --exit-code -- README.md assets/tiles
+      - name: Regression tests
         run: node --test scripts/lib/*.test.mjs
-      - name: Generate offline previews
-        run: |
-          node scripts/iso-calendar.mjs --sample dist
-          node scripts/github-stats.mjs --sample dist
-          node scripts/cards.mjs dist
-      - name: Check README matches profile data
-        run: |
-          node scripts/readme.mjs
-          git diff --exit-code -- README.md

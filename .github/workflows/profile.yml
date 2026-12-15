@@ -1,0 +1,58 @@
+name: Refresh profile
+
+# One job keeps everything in step: the koi, the live numbers (contributions,
+# repos, stars) and the README tiles built from them.
+
+on:
+  schedule:
+    - cron: "20 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/profile.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Draw the koi from public activity
+        uses: yalongwastaken/git-koi@v1
+        with:
+          body: asagi
+          output-dir: koi
+
+      - name: Rebuild tiles and README from live GitHub data
+        run: node scripts/build.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check the README still links every tile
+        run: node --test scripts/lib/*.test.mjs
+
+      - name: Commit if anything changed
+        shell: bash
+        run: |
+          git add koi README.md assets/tiles data/live.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "chore: refresh profile"
+          git pull --rebase --quiet
+          git push --quiet

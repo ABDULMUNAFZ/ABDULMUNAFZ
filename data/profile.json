@@ -1,228 +1,469 @@
 {
-  "about": {
-    "whoami": "Abdul Munaf Z — front-end engineer & ML builder",
-    "rows": [
-      {
-        "key": "based_in",
-        "value": "Coimbatore, Tamil Nadu",
-        "note": "India · IST (UTC+5:30)"
-      },
-      {
-        "key": "studying",
-        "value": "M.Sc. Computer Technology",
-        "note": "Sri Krishna Arts & Science College"
-      },
-      {
-        "key": "previously",
-        "value": "B.Sc. AI & Machine Learning",
-        "note": "Rathinam College"
-      },
-      {
-        "key": "works_with",
-        "value": "React · TypeScript · Python · PyTorch",
-        "note": "plus OpenCV for real-time vision"
-      },
-      {
-        "key": "building",
-        "value": "AI-powered full-stack web apps",
-        "note": "real-time ML in the browser loop"
-      },
-      {
-        "key": "talk_to_me",
-        "value": "front-end, computer vision, hackathons",
-        "note": "z.abdulmunaf@gmail.com"
-      },
-      {
-        "key": "speaks",
-        "value": "English · Tamil · Hindi · Urdu",
-        "note": "Urdu: spoken only"
-      }
-    ]
+  "login": "ABDULMUNAFZ",
+  "name": "Abdul Munaf Z",
+  "role": "Full-stack developer · AI/ML · Founder, SudoWall",
+  "location": "Coimbatore, India",
+  "email": "z.abdulmunaf@gmail.com",
+  "resume": "https://github.com/ABDULMUNAFZ/ABDULMUNAFZ/raw/main/assets/AbdulMunafZ_Resume.pdf",
+  "links": [
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "sub": [
+        "abdulmunaf.in"
+      ],
+      "href": "https://www.abdulmunaf.in/",
+      "color": "#FF4A1C",
+      "glyph": "globe"
+    },
+    {
+      "id": "resume",
+      "label": "Resume",
+      "sub": [
+        "PDF · download"
+      ],
+      "href": "https://github.com/ABDULMUNAFZ/ABDULMUNAFZ/raw/main/assets/AbdulMunafZ_Resume.pdf",
+      "color": "#F4F1EC",
+      "glyph": "download",
+      "ink": "#1B1A19"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "sub": [
+        "abdul-munaf-z"
+      ],
+      "href": "https://www.linkedin.com/in/abdul-munaf-z-6380a8251/",
+      "color": "#0A66C2",
+      "glyph": "linkedin"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "sub": [
+        "@abdulmunafzz"
+      ],
+      "href": "https://x.com/abdulmunafzz",
+      "color": "#F4F1EC",
+      "glyph": "x",
+      "ink": "#111111"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "sub": [
+        "@abdulmunafz"
+      ],
+      "href": "https://youtube.com/@abdulmunafz",
+      "color": "#FF0033",
+      "glyph": "youtube"
+    },
+    {
+      "id": "hackerrank",
+      "label": "HackerRank",
+      "sub": [
+        "z_abdulmunaf"
+      ],
+      "href": "https://www.hackerrank.com/profile/z_abdulmunaf",
+      "color": "#00EA64",
+      "glyph": "hackerrank",
+      "ink": "#0E141E"
+    },
+    {
+      "id": "orcid",
+      "label": "ORCID",
+      "sub": [
+        "0009-0006-",
+        "1974-4255"
+      ],
+      "href": "https://orcid.org/0009-0006-1974-4255",
+      "color": "#A6CE39",
+      "glyph": "orcid",
+      "ink": "#FFFFFF"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "sub": [
+        "z.abdulmunaf",
+        "@gmail.com"
+      ],
+      "href": "mailto:z.abdulmunaf@gmail.com",
+      "color": "#2A2725",
+      "glyph": "mail",
+      "ink": "#F4F1EC"
+    }
+  ],
+  "now": {
+    "product": {
+      "label": "NOW BUILDING · MY PRODUCT",
+      "name": "SudoWall",
+      "blurb": "Open-source firewall for AI agents. Checks every MCP tool call before it runs, blocks or asks about risky ones, and keeps a tamper-evident record.",
+      "status": "LAUNCHING",
+      "href": "https://www.sudowall.tech/",
+      "url": "sudowall.tech"
+    },
+    "freelance": {
+      "label": "FREELANCE · CLIENT BUILD",
+      "name": "AcreExpress",
+      "blurb": "Property marketplace for Tamil Nadu: verified land, plots, houses and rentals to buy, sell or rent. Owners post free, in Tamil or English.",
+      "status": "LIVE",
+      "href": "https://acreexpress.com/",
+      "url": "acreexpress.com"
+    }
   },
-  "hackathons": [
+  "numbers": [
     {
-      "result": "2ND",
-      "rank": 2,
-      "short": "New India Vibrant",
-      "event": "New India Vibrant Hackathon — Urban Governance",
-      "venue": "Surat Municipal Corporation",
-      "year": 2023
+      "value": "30+",
+      "accent": "+",
+      "label": "HACKATHONS",
+      "sub": "TAKEN PART IN"
     },
     {
-      "result": "1ST",
-      "rank": 1,
-      "short": "HACKSTRONAUTS 24h",
-      "event": "HACKSTRONAUTS 24-hr Challenge — Exadata Club",
-      "venue": "SRM University, Chennai",
-      "year": 2025
+      "value": "7+",
+      "accent": "+",
+      "label": "WINS",
+      "sub": "PODIUMS & FINALS"
     },
     {
-      "result": "1ST",
-      "rank": 1,
-      "short": "Mealzy Food Web",
-      "event": "Mealzy — Innovative Food Web Solutions",
-      "venue": "AIC Raise, Coimbatore",
-      "year": 2025
+      "value": "20",
+      "accent": "20",
+      "label": "HACKER HOUSE",
+      "sub": "TOP 20 · GOA"
     },
     {
-      "result": "3RD",
-      "rank": 3,
-      "short": "Sign Language AI",
-      "event": "Indian Sign Language Detection System",
-      "venue": "Sri Krishna College of Engineering",
-      "year": 2026
-    },
-    {
-      "result": "TOP 8",
-      "rank": 4,
-      "short": "Bitathon SAS",
-      "event": "Bitathon — SAS Analytics Model Pitch",
-      "venue": "Goa Institute of Management",
-      "year": 2026
+      "value": "@repos",
+      "accent": "",
+      "label": "PUBLIC REPOS",
+      "sub": "@stars STARS",
+      "live": true
     }
   ],
   "projects": [
     {
-      "title": "FloodGuard",
-      "short": "FloodGuard",
-      "description": "Hyperlocal flash-flood prediction, risk and rescue for Wayanad, Kerala: a 3D command map for responders and a citizen PWA. Smart India Hackathon 2026.",
-      "stack": [
-        "React",
-        "TypeScript",
-        "FastAPI",
-        "PostGIS",
-        "XGBoost"
+      "name": "SudoWall",
+      "tag": "MY PRODUCT · LAUNCHING",
+      "picto": "shield",
+      "blurb": "Open-source firewall for AI agents. It sits between an agent and its MCP tools, checks every call before it runs, blocks or asks about risky ones and keeps a tamper-evident ledger.",
+      "stack": "TypeScript · MCP · Node · Turborepo · Terraform",
+      "links": [
+        {
+          "kind": "WEBSITE",
+          "href": "https://www.sudowall.tech/",
+          "text": "sudowall.tech"
+        },
+        {
+          "kind": "CODE",
+          "href": "https://github.com/ABDULMUNAFZ/sudowall",
+          "text": "github.com/ABDULMUNAFZ/sudowall"
+        }
       ],
-      "url": "https://github.com/ABDULMUNAFZ/Hyperlocal-Intelligence-for-Flash-Flood-Prediction-Risk--Response"
+      "logo": "sudowall",
+      "brand": "#D7F04A",
+      "featured": true
     },
     {
-      "title": "Knowra",
-      "short": "Knowra",
-      "description": "Evidence-first knowledge assistant: hybrid pgvector + BM25 search with reranking, every answer traced to a cited source passage.",
-      "stack": [
-        "React",
-        "TypeScript",
-        "pgvector",
-        "Supabase"
+      "name": "AegisLab",
+      "tag": "HACK IN HILLS '26 · FINALIST",
+      "picto": "target",
+      "blurb": "Secure range for AI red-teaming. Attack, defence and the model under test run in sandboxes that cannot reach each other, and every run ends in signed evidence anyone can verify offline.",
+      "stack": "Python · FastAPI · Podman · llama.cpp · Ed25519",
+      "links": [
+        {
+          "kind": "LIVE DEMO",
+          "href": "https://aegislab-demo.onrender.com/",
+          "text": "aegislab-demo.onrender.com"
+        },
+        {
+          "kind": "CODE",
+          "href": "https://github.com/ABDULMUNAFZ/AegisLab-HIH",
+          "text": "github.com/ABDULMUNAFZ/AegisLab-HIH"
+        }
       ],
-      "url": "https://github.com/ABDULMUNAFZ/Knowra-Evidence-First-Intelligent-Knowledge-Assistant"
+      "logo": "aegislab",
+      "brand": "#F5F5F5",
+      "featured": true
     },
     {
-      "title": "Full-Stack Chat + Sentiment AI",
-      "short": "Chat + Sentiment AI",
-      "description": "Real-time chat with image sharing and live sentiment analysis, stored securely in MongoDB Atlas.",
-      "stack": [
-        "React",
-        "Node",
-        "MongoDB",
-        "NLP"
+      "name": "ShiftOps",
+      "tag": "DEVIN HACKS KOCHI 2026",
+      "picto": "merge",
+      "blurb": "Plans, coordinates and verifies one code migration across every repo, in dependency-safe waves.",
+      "stack": "Next.js · Tauri · Rust · TypeScript",
+      "links": [
+        {
+          "kind": "WEBSITE",
+          "href": "https://onlyhacks.tech/",
+          "text": "onlyhacks.tech"
+        },
+        {
+          "kind": "CODE",
+          "href": "https://github.com/ABDULMUNAFZ/ShiftOps",
+          "text": "github.com/ABDULMUNAFZ/ShiftOps"
+        }
       ],
-      "url": "https://full-stack-chatting-website.onrender.com"
+      "logo": "shiftops",
+      "brand": "#C7F23A"
     },
     {
-      "title": "GreenSight AI",
-      "short": "GreenSight AI",
-      "description": "Deep-learning pipeline that classifies off-road terrain into 10 environmental classes in real time.",
-      "stack": [
-        "Python",
-        "YOLOv8",
-        "PyTorch"
+      "name": "FloodGuard",
+      "tag": "SMART INDIA HACKATHON 2026",
+      "picto": "wave",
+      "blurb": "Hyperlocal flash-flood prediction for Wayanad: 3D command map for responders and a citizen PWA.",
+      "stack": "React · FastAPI · PostGIS · XGBoost · AWS",
+      "links": [
+        {
+          "kind": "WEBSITE",
+          "href": "https://www.techmavericks.me/",
+          "text": "techmavericks.me"
+        },
+        {
+          "kind": "CODE",
+          "href": "https://github.com/ABDULMUNAFZ/Hyperlocal-Intelligence-for-Flash-Flood-Prediction-Risk--Response",
+          "text": "github.com/ABDULMUNAFZ/Hyperlocal-Intelligence…"
+        }
       ],
-      "url": "https://github.com/ABDULMUNAFZ/Duality-AI-Offroad-Semantic-Segmentation-Challenge"
+      "logo": "floodguard",
+      "brand": "#C7F23A"
     },
     {
-      "title": "Indian Sign Language Recognition",
-      "short": "Sign Language AI",
-      "description": "Continuous sentence formation from signs with multi-language text-to-speech, built accessibility-first.",
-      "stack": [
-        "OpenCV",
-        "PyTorch",
-        "Python"
+      "name": "ChatAlyze",
+      "tag": "FULL STACK · REAL TIME",
+      "picto": "chat",
+      "blurb": "Real-time chat with image sharing and live sentiment analysis, stored in MongoDB Atlas.",
+      "stack": "React · Node · Socket.io · MongoDB",
+      "links": [
+        {
+          "kind": "LIVE",
+          "href": "https://full-stack-chatting-website.onrender.com/",
+          "text": "full-stack-chatting-website.onrender.com"
+        },
+        {
+          "kind": "CODE",
+          "href": "https://github.com/ABDULMUNAFZ/Full-Stack-Chatting-Website",
+          "text": "github.com/ABDULMUNAFZ/Full-Stack-Chatting-Website"
+        }
       ],
-      "url": "https://github.com/ABDULMUNAFZ/Indian-Sign-Language-Recognition-System"
+      "logo": "chatalyze",
+      "brand": "#7C6CF6"
+    },
+    {
+      "name": "GreenSight AI",
+      "tag": "COMPUTER VISION",
+      "picto": "leaf",
+      "blurb": "Deep-learning pipeline that segments off-road terrain into 10 environmental classes in real time.",
+      "stack": "Python · PyTorch · YOLOv8 · Hugging Face",
+      "links": [
+        {
+          "kind": "DEMO",
+          "href": "https://huggingface.co/spaces/abduLMUNAFFF/GreenSight-AI",
+          "text": "huggingface.co/spaces/abduLMUNAFFF/GreenSight-AI"
+        },
+        {
+          "kind": "CODE",
+          "href": "https://github.com/ABDULMUNAFZ/Duality-AI-Offroad-Semantic-Segmentation-Challenge",
+          "text": "github.com/ABDULMUNAFZ/Duality-AI-Offroad…"
+        }
+      ],
+      "logo": "greensight",
+      "brand": "#3FB36B"
+    },
+    {
+      "name": "Sign Language AI",
+      "tag": "BIS · 3RD PRIZE 2026",
+      "picto": "hand",
+      "blurb": "Indian Sign Language recognition with continuous sentences and multi-language text-to-speech.",
+      "stack": "Python · OpenCV · MediaPipe · Flask",
+      "links": [
+        {
+          "kind": "LIVE",
+          "href": "https://indian-sign-language-recognition-system-1.onrender.com/",
+          "text": "indian-sign-language-recognition-system-1.onrender.com"
+        },
+        {
+          "kind": "CODE",
+          "href": "https://github.com/ABDULMUNAFZ/Indian-Sign-Language-Recognition-System",
+          "text": "github.com/ABDULMUNAFZ/Indian-Sign-Language…"
+        }
+      ],
+      "logo": "isl",
+      "brand": "#F2B33D"
+    },
+    {
+      "name": "Dayflow HRMS",
+      "tag": "FULL STACK · SAAS",
+      "picto": "calendar",
+      "blurb": "Human-resource management: attendance, leave, payroll and roles in one fast dashboard.",
+      "stack": "React · TypeScript · Supabase · Zod",
+      "links": [
+        {
+          "kind": "LIVE",
+          "href": "https://dayflow-humanresource.vercel.app/",
+          "text": "dayflow-humanresource.vercel.app"
+        },
+        {
+          "kind": "CODE",
+          "href": "https://github.com/ABDULMUNAFZ/Dayflow---Human-Resource-Management-System",
+          "text": "github.com/ABDULMUNAFZ/Dayflow…"
+        }
+      ],
+      "logo": "dayflow",
+      "brand": "#EA6A2E"
     }
   ],
-  "stack": [
+  "skills": [
     {
-      "name": "Front-end",
+      "group": "LANGUAGES",
       "items": [
-        "React",
         "TypeScript",
         "JavaScript",
-        "Three.js",
-        "HTML5",
-        "CSS3",
-        "Webflow"
-      ]
-    },
-    {
-      "name": "Back-end & cloud",
-      "items": [
         "Python",
-        "Node.js",
-        "Flask",
-        "MongoDB",
-        "Netlify",
-        "Hostinger"
+        "Rust",
+        "SQL",
+        "HTML/CSS"
       ]
     },
     {
-      "name": "AI / ML",
+      "group": "FRONTEND",
+      "items": [
+        "React",
+        "Next.js",
+        "Vite",
+        "Tailwind",
+        "Three.js",
+        "Framer Motion",
+        "Tauri",
+        "PWA",
+        "Shopify"
+      ]
+    },
+    {
+      "group": "BACKEND",
+      "items": [
+        "Node.js",
+        "Express",
+        "FastAPI",
+        "Flask",
+        "Socket.io",
+        "GraphQL",
+        "Zod"
+      ]
+    },
+    {
+      "group": "DATA",
+      "items": [
+        "PostgreSQL",
+        "PostGIS",
+        "pgvector",
+        "Supabase",
+        "MongoDB",
+        "Redis",
+        "SQLite",
+        "Firebase"
+      ]
+    },
+    {
+      "group": "AI / ML",
       "items": [
         "PyTorch",
         "TensorFlow",
         "OpenCV",
         "YOLOv8",
-        "Twilio"
+        "MediaPipe",
+        "scikit-learn",
+        "XGBoost",
+        "Hugging Face",
+        "LangChain"
       ]
     },
     {
-      "name": "Tools",
+      "group": "AGENTS & LLMS",
       "items": [
-        "Git",
-        "Bitbucket",
-        "PyCharm",
-        "WordPress",
-        "LaTeX",
-        "Adobe CC"
+        "MCP",
+        "Claude API",
+        "OpenAI API",
+        "Gemini API",
+        "Ollama",
+        "llama.cpp"
+      ]
+    },
+    {
+      "group": "CLOUD",
+      "items": [
+        "AWS",
+        "Google Cloud",
+        "Azure",
+        "Vercel",
+        "Render",
+        "Netlify",
+        "Railway"
+      ]
+    },
+    {
+      "group": "DEVOPS",
+      "items": [
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "GitHub Actions",
+        "Nginx",
+        "Linux",
+        "pnpm",
+        "Turborepo"
+      ]
+    },
+    {
+      "group": "TESTING",
+      "items": [
+        "Playwright",
+        "Vitest",
+        "Jest",
+        "pytest"
       ]
     }
   ],
-  "certifications": [
+  "wins": [
     {
-      "issuer": "Google",
-      "mark": "G",
-      "area": "Professional"
+      "rank": "TOP 20",
+      "event": "Hacker House Goa",
+      "where": "Selected builders",
+      "year": 2026
     },
     {
-      "issuer": "Oracle",
-      "mark": "OC",
-      "area": "Cloud"
+      "rank": "FINAL",
+      "event": "Hack in Hills '26",
+      "where": "Grand finale, Manali",
+      "year": 2026
     },
     {
-      "issuer": "Git",
-      "mark": "GIT",
-      "area": "Version control"
+      "rank": "TOP 8",
+      "event": "Bitathon · SAS analytics",
+      "where": "Goa Institute of Management",
+      "year": 2026
     },
     {
-      "issuer": "OPSWAT",
-      "mark": "OP",
-      "area": "Cybersecurity"
+      "rank": "3RD",
+      "event": "Bureau of Indian Standards",
+      "where": "Sign-language detection · SKCET",
+      "year": 2026
     },
     {
-      "issuer": "RapidMiner",
-      "mark": "RM",
-      "area": "Data science"
+      "rank": "1ST",
+      "event": "HACKSTRONAUTS 24h",
+      "where": "SRM Vadapalani, Chennai",
+      "year": 2025
     },
     {
-      "issuer": "Forage",
-      "mark": "FG",
-      "area": "Job simulation"
+      "rank": "1ST",
+      "event": "Mealzy Food Hackathon",
+      "where": "AIC RAISE, Coimbatore",
+      "year": 2025
     },
     {
-      "issuer": "Great Learning",
-      "mark": "GL",
-      "area": "Upskilling"
+      "rank": "2ND",
+      "event": "New India Vibrant",
+      "where": "Urban governance · Surat Municipal Corp.",
+      "year": 2023
     }
   ]
 }
