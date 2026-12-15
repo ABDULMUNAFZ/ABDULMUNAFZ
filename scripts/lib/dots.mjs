@@ -1,3 +1,4 @@
+import { T } from "./tile.mjs";
 // Dot-matrix lettering and pictograms, drawn as real SVG circles so they look
 // the same everywhere (GitHub renders README images without web fonts).
 
@@ -65,7 +66,7 @@ export function dotWidth(text, pitch) {
  * word can be white and the next orange, as in the mail's headline.
  * Each column gets an increasing --d so CSS can "print" the text left to right.
  */
-export function dotText(text, { x, y, pitch = 6, fill = "#F4F1EC", colors = {}, r, cls = "dt" }) {
+export function dotText(text, { x, y, pitch = 6, fill = T.text, colors = {}, r, cls = "dt" }) {
   const rad = r ?? pitch * 0.34;
   const out = [];
   let cx = x;

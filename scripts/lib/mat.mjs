@@ -1,10 +1,9 @@
 // Self-healing cutting mat drawn behind every tile, in panel coordinates, so
-// the grid, rulers, angle guides and (for the real-mat theme) the satin
-// reflections and grain run on unbroken across neighbouring tiles.
+// the grid, rulers, guides and light streaks run on unbroken across tiles.
 
-import { MAT } from "./theme.mjs";
+import { MAT, SURFACE } from "./theme.mjs";
 
-const LINE = MAT.line; // warm brass (ember) or the real mat's cream-yellow print
+const LINE = MAT.line; // warm brass (ember) or the real mat's white print
 const U = 12; // one mat unit in px (a minor square); ten make a major square
 
 /**
@@ -12,45 +11,32 @@ const U = 12; // one mat unit in px (a minor square); ten make a major square
  * print goes on top, not the satin surface.
  */
 export function mat({ ox, oy, w, h, PW, PH, tint = 1, plain = false }) {
+  if (MAT.real) return realMat({ ox, oy, w, h, PW, PH });
   const a = (o) => (o * tint).toFixed(3);
   const px = -(ox % (U * 10));
   const py = -(oy % (U * 10));
   const out = [];
-
-  if (MAT.real && !plain) {
-    // satin: slow, soft reflections like light on a glossy mat, plus fine grain.
-    // Noise is computed in panel space, so it lines up across tiles.
-    const region = `filterUnits="userSpaceOnUse" x="${ox}" y="${oy}" width="${w}" height="${h}" color-interpolation-filters="sRGB"`;
-    out.push(`<defs>
-<filter id="satin" ${region}><feTurbulence type="fractalNoise" baseFrequency=".0021 .0042" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .09  0 0 0 0 .45  0 0 0 0 .35  2.1 0 0 0 -1.0"/></filter>
-<filter id="shade" ${region}><feTurbulence type="fractalNoise" baseFrequency=".0017 .0026" numOctaves="2" seed="29"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 .12  0 0 0 0 .09  2.9 0 0 0 -1.2"/></filter>
-<filter id="grain" ${region}><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 .6  0 0 0 0 .8  0 0 0 0 .7  0 0 0 .09 0"/></filter>
-</defs>
-<g transform="translate(${-ox} ${-oy})"><rect x="${ox}" y="${oy}" width="${w}" height="${h}" filter="url(#shade)"/><rect x="${ox}" y="${oy}" width="${w}" height="${h}" filter="url(#satin)"/><rect x="${ox}" y="${oy}" width="${w}" height="${h}" filter="url(#grain)"/></g>`);
-    // light falls off toward the mat's left and right edges, like a photo of a real mat
-    out.push(`<defs><linearGradient id="falloff" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${PW}" y2="0"><stop offset="0" stop-color="#001A13" stop-opacity=".5"/><stop offset=".13" stop-color="#001A13" stop-opacity="0"/><stop offset=".87" stop-color="#001A13" stop-opacity="0"/><stop offset="1" stop-color="#001A13" stop-opacity=".5"/></linearGradient></defs><g transform="translate(${-ox} ${-oy})"><rect x="${ox}" y="${oy}" width="${w}" height="${h}" fill="url(#falloff)"/></g>`);
-  }
 
   // printed grid: minor every unit, a half line every 5, a bold line every 10
   out.push(
     `<defs><pattern id="mat" x="${px}" y="${py}" width="${U * 10}" height="${U * 10}" patternUnits="userSpaceOnUse">` +
       Array.from({ length: 10 }, (_, k) => {
         const o = k === 0 ? a(MAT.major) : k === 5 ? a(MAT.mid) : a(MAT.minor);
-        const sw = k === 0 ? (MAT.real ? 1.3 : 1) : MAT.real ? (k === 5 ? 0.6 : 0.4) : 0.6;
+        const sw = k === 0 ? 1 : 0.6;
         return `<path d="M${k * U} 0V${U * 10}M0 ${k * U}H${U * 10}" stroke="${LINE}" stroke-opacity="${o}" stroke-width="${sw}"/>`;
       }).join("") +
-      `</pattern>${MAT.real ? `<filter id="ink" x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation=".3"/></filter>` : ""}</defs><rect width="${w}" height="${h}" fill="url(#mat)"${MAT.real ? ` filter="url(#ink)"` : ""}/>`,
+      `</pattern></defs><rect width="${w}" height="${h}" fill="url(#mat)"/>`,
   );
 
   // angle guides and arcs, laid out over the whole panel
   const g = [];
-  const dash = `stroke="${LINE}" stroke-opacity="${a(MAT.guide)}" stroke-width="${MAT.real ? 0.7 : 0.8}" stroke-dasharray="${MAT.real ? "2 3" : "3 4"}" fill="none"`;
+  const dash = `stroke="${LINE}" stroke-opacity="${a(MAT.guide)}" stroke-width="0.8" stroke-dasharray="3 4" fill="none"`;
   for (const deg of [30, 45, 60]) {
     const t = Math.tan((deg * Math.PI) / 180);
     const L = Math.max(PW, PH) * 3;
     g.push(`<path d="M0 ${PH}L${L} ${PH - L * t}" ${dash}/>`);
     const r = 150 + deg * 2.2;
-    g.push(`<text x="${(r * Math.cos((deg * Math.PI) / 180)).toFixed(1)}" y="${(PH - r * Math.sin((deg * Math.PI) / 180) - 4).toFixed(1)}" font-family="${MAT.real ? "'Georgia',serif" : "monospace"}" font-size="${MAT.real ? 10 : 8}" fill="${LINE}" fill-opacity="${a(MAT.num)}">${deg}°</text>`);
+    g.push(`<text x="${(r * Math.cos((deg * Math.PI) / 180)).toFixed(1)}" y="${(PH - r * Math.sin((deg * Math.PI) / 180) - 4).toFixed(1)}" font-family="monospace" font-size="8" fill="${LINE}" fill-opacity="${a(MAT.num)}">${deg}°</text>`);
   }
   g.push(`<path d="M${PW} 0L${PW - PH * 3} ${PH * 3}" ${dash}/>`);
   g.push(`<circle cx="0" cy="${PH}" r="${PW * 0.9}" stroke="${LINE}" stroke-opacity="${a(MAT.guide * 0.8)}" stroke-width=".8" fill="none"/>`);
@@ -62,15 +48,14 @@ export function mat({ ox, oy, w, h, PW, PH, tint = 1, plain = false }) {
     const s = [];
     for (let y = Math.ceil(oy / U) * U; y < oy + h; y += U) {
       const n = y / U;
-      const len = MAT.real ? (n % 10 === 0 ? 12 : n % 5 === 0 ? 8 : 4) : n % 10 === 0 ? 10 : n % 5 === 0 ? 6 : 3;
-      s.push(`<rect x="${dir > 0 ? x0 : x0 - len}" y="${y - oy - (MAT.real ? 0.4 : 0)}" width="${len}" height="${MAT.real ? 0.9 : 0.8}" fill="${LINE}" fill-opacity="${a(MAT.rule)}"/>`);
-      if (n % 10 === 0 && n > 0) s.push(`<text x="${dir > 0 ? x0 + (MAT.real ? 15 : 13) : x0 - (MAT.real ? 15 : 13)}" y="${y - oy + (MAT.real ? 3.5 : 3)}" text-anchor="${dir > 0 ? "start" : "end"}" font-family="${MAT.real ? "'Helvetica Neue',Arial,sans-serif" : "monospace"}" font-size="${MAT.numSize}" fill="${LINE}" fill-opacity="${a(MAT.num)}">${MAT.real ? n / 2 : n / 10}</text>`);
+      const len = n % 10 === 0 ? 10 : n % 5 === 0 ? 6 : 3;
+      s.push(`<rect x="${dir > 0 ? x0 : x0 - len}" y="${y - oy - 0}" width="${len}" height="0.8" fill="${LINE}" fill-opacity="${a(MAT.rule)}"/>`);
+      if (n % 10 === 0 && n > 0) s.push(`<text x="${dir > 0 ? x0 + 13 : x0 - 13}" y="${y - oy + 3}" text-anchor="${dir > 0 ? "start" : "end"}" font-family="monospace" font-size="${MAT.numSize}" fill="${LINE}" fill-opacity="${a(MAT.num)}">${n / 10}</text>`);
     }
     return s.join("");
   };
   if (ox === 0) out.push(ruler(0, 1));
   if (ox + w >= PW - 0.5) out.push(ruler(w, -1));
-  if (MAT.real) out.push(realMat({ ox, oy, w, h, PW, PH, plain }));
   return out.join("");
 }
 
@@ -79,68 +64,78 @@ function rng(seed) {
   return () => ((s = (s * 16807) % 2147483647) / 2147483647);
 }
 
-/** The physical details of a real mat: rulers on every edge, healed knife cuts, window glare and the slab's rim. */
-function realMat({ ox, oy, w, h, PW, PH, plain }) {
+/** Width of the printed border strip around the whole mat. */
+export const FRAME = 16;
+
+/**
+ * The real green mat, drawn with plain shapes and gradients only (no filter
+ * effects), so it costs almost nothing to repaint while tiles animate.
+ * Everything is in panel coordinates, so it runs on unbroken across tiles.
+ */
+function realMat({ ox, oy, w, h, PW, PH }) {
+  const L = MAT.line;
   const out = [];
+  const T = `translate(${-ox} ${-oy})`;
+  // surface + diagonal light streaks like window light through blinds
+  out.push(`<defs>
+<linearGradient id="st1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="150" y2="-150" spreadMethod="repeat"><stop offset="0" stop-color="${SURFACE.dark}" stop-opacity=".38"/><stop offset=".22" stop-color="${SURFACE.dark}" stop-opacity="0"/><stop offset=".5" stop-color="${SURFACE.light}" stop-opacity=".42"/><stop offset=".78" stop-color="${SURFACE.dark}" stop-opacity="0"/><stop offset="1" stop-color="${SURFACE.dark}" stop-opacity=".38"/></linearGradient>
+<linearGradient id="st2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="-330" spreadMethod="repeat"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${PW}" y2="0"><stop offset="0" stop-color="${SURFACE.shadow}" stop-opacity=".28"/><stop offset=".12" stop-color="${SURFACE.shadow}" stop-opacity="0"/><stop offset=".88" stop-color="${SURFACE.shadow}" stop-opacity="0"/><stop offset="1" stop-color="${SURFACE.shadow}" stop-opacity=".28"/></linearGradient>
+<pattern id="grid" x="${-ox % 120}" y="${-oy % 120}" width="120" height="120" patternUnits="userSpaceOnUse">${Array.from({ length: 10 }, (_, k) => {
+    const o = k === 0 ? MAT.major : k === 5 ? MAT.mid : MAT.minor;
+    const sw = k === 0 ? 1.4 : k === 5 ? 0.7 : 0.45;
+    return `<path d="M${k * 12} 0V120M0 ${k * 12}H120" stroke="${L}" stroke-opacity="${o}" stroke-width="${sw}"/>`;
+  }).join("")}</pattern>
+</defs>
+<rect width="${w}" height="${h}" fill="${SURFACE.base}"/>
+<g transform="${T}"><rect x="${ox}" y="${oy}" width="${w}" height="${h}" fill="url(#st1)"/><rect x="${ox}" y="${oy}" width="${w}" height="${h}" fill="url(#st2)"/><rect x="${ox}" y="${oy}" width="${w}" height="${h}" fill="url(#edge)"/></g>
+<rect width="${w}" height="${h}" fill="url(#grid)"/>`);
+
+  // one long 45° guide, as on the photo, plus a few healed knife cuts
+  const r = rng(42);
+  const cuts = [];
+  for (let i = 0; i < Math.round(PH / 160); i++) {
+    const x = 40 + r() * (PW - 80);
+    const y = r() * PH;
+    const len = 20 + r() ** 2 * 120;
+    const ang = ((r() < 0.6 ? -1 : 1) * (14 + r() * 34) * Math.PI) / 180;
+    const y2 = y + Math.sin(ang) * len;
+    if (Math.max(y, y2) < oy - 2 || Math.min(y, y2) > oy + h + 2) continue;
+    cuts.push(`<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${(x + Math.cos(ang) * len).toFixed(1)} ${y2.toFixed(1)}" stroke="#E9FFF6" stroke-opacity="${(0.12 + r() * 0.12).toFixed(2)}" stroke-width=".6" stroke-linecap="round"/>`);
+  }
+  out.push(`<g transform="${T}"><path d="M${FRAME} ${Math.min(PH, 900)}L${Math.min(PH, 900) + FRAME} 0" stroke="${L}" stroke-opacity="${MAT.guide}" stroke-width="1"/>${cuts.join("")}</g>`);
+
+  // printed border strip with ruler ticks and numbers, on the outer edges only
+  const F = FRAME;
+  const num = (x, y, n, anchor = "middle") => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="'Helvetica Neue',Arial,sans-serif" font-size="${MAT.numSize}" fill="${L}" fill-opacity="${MAT.num}">${n}</text>`;
+  const strip = [];
   const top = oy === 0;
   const bottom = oy + h >= PH - 0.5;
-
-  // horizontal rulers along the top and bottom edges
-  const hruler = (y0, dir, numbers) => {
-    const s = [];
-    for (let x = Math.ceil(ox / U) * U; x < ox + w; x += U) {
-      const n = x / U;
-      if (n === 0) continue;
-      const len = n % 10 === 0 ? 12 : n % 5 === 0 ? 8 : 4;
-      s.push(`<rect x="${x - ox - 0.45}" y="${dir > 0 ? y0 : y0 - len}" width=".9" height="${len}" fill="${LINE}" fill-opacity="${MAT.rule}"/>`);
-      if (numbers && n % 10 === 0) s.push(`<text x="${x - ox}" y="${y0 + 24}" text-anchor="middle" font-family="'Helvetica Neue',Arial,sans-serif" font-size="${MAT.numSize}" fill="${LINE}" fill-opacity="${MAT.num}">${n / 2}</text>`);
-    }
-    return s.join("");
-  };
-  if (top) out.push(hruler(0, 1, true));
-  if (bottom) out.push(hruler(h - 4, -1, false));
-
-  // healed knife cuts: hairline scratches, some with a dark twin where the cut closed
-  if (!plain) {
-    const r = rng(42);
-    const cuts = [];
-    const count = Math.round(PH / 70);
-    for (let i = 0; i < count; i++) {
-      const x = 30 + r() * (PW - 60);
-      const y = r() * PH;
-      const len = 18 + r() ** 2 * 150;
-      const ang = ((r() < 0.6 ? -1 : 1) * (14 + r() * 34) * Math.PI) / 180;
-      const x2 = x + Math.cos(ang) * len;
-      const y2 = y + Math.sin(ang) * len;
-      if (Math.max(y, y2) < oy - 2 || Math.min(y, y2) > oy + h + 2) continue;
-      const o = (0.05 + r() * 0.09).toFixed(3);
-      const d = `M${x.toFixed(1)} ${y.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
-      cuts.push(`<path d="${d}" stroke="#D8F2E4" stroke-opacity="${o}" stroke-width="${(0.45 + r() * 0.4).toFixed(2)}" stroke-linecap="round"/>`);
-      if (r() < 0.45) cuts.push(`<path d="${d}" transform="translate(.8 .8)" stroke="#00241A" stroke-opacity="${(o * 2.4).toFixed(3)}" stroke-width=".6" stroke-linecap="round"/>`);
-    }
-    out.push(`<g transform="translate(${-ox} ${-oy})">${cuts.join("")}</g>`);
+  const left = ox === 0;
+  const right = ox + w >= PW - 0.5;
+  if (top) strip.push(`<rect width="${w}" height="${F}" fill="${SURFACE.border}"/>`);
+  if (bottom) strip.push(`<rect y="${h - F}" width="${w}" height="${F}" fill="${SURFACE.border}"/>`);
+  if (left) strip.push(`<rect width="${F}" height="${h}" fill="${SURFACE.border}"/>`);
+  if (right) strip.push(`<rect x="${w - F}" width="${F}" height="${h}" fill="${SURFACE.border}"/>`);
+  for (let x = Math.ceil(ox / 24) * 24; x < ox + w; x += 24) {
+    const n = x / 24;
+    if (x < F + 4 || x > PW - F - 4) continue;
+    const big = n % 5 === 0;
+    if (top) strip.push(big ? num(x - ox, 11.5, n) : `<rect x="${x - ox - 0.4}" y="${F - 5}" width=".8" height="5" fill="${L}" fill-opacity=".8"/>`);
+    if (bottom) strip.push(big ? num(x - ox, h - 4.5, n) : `<rect x="${x - ox - 0.4}" y="${h - F}" width=".8" height="5" fill="${L}" fill-opacity=".8"/>`);
   }
-
-  // window glare: long soft highlights that also wash over the print
-  if (!plain) {
-    const n = Math.ceil(PH / 1250);
-    const defs = [];
-    const rects = [];
-    for (let k = 0; k < n; k++) {
-      const cx = k % 2 ? PW * 0.24 : PW * 0.78;
-      const cy = 260 + k * 1250;
-      if (cy + 700 < oy || cy - 700 > oy + h) continue;
-      const rot = k % 2 ? 38 : -34;
-      defs.push(`<radialGradient id="glare${k}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="560" gradientTransform="translate(${cx} ${cy}) rotate(${rot}) scale(1 .34) translate(${-cx} ${-cy})"><stop offset="0" stop-color="#F2FFF8" stop-opacity=".16"/><stop offset=".4" stop-color="#F2FFF8" stop-opacity=".06"/><stop offset="1" stop-color="#F2FFF8" stop-opacity="0"/></radialGradient>`);
-      rects.push(`<rect x="${ox}" y="${oy}" width="${w}" height="${h}" fill="url(#glare${k})"/>`);
-    }
-    if (rects.length) out.push(`<defs>${defs.join("")}</defs><g transform="translate(${-ox} ${-oy})">${rects.join("")}</g>`);
+  for (let y = Math.ceil(oy / 24) * 24; y < oy + h; y += 24) {
+    const n = y / 24;
+    if (y < F + 4 || y > PH - F - 4) continue;
+    const big = n % 5 === 0;
+    if (left) strip.push(big ? num(F / 2, y - oy + 3, n) : `<rect x="${F - 5}" y="${y - oy - 0.4}" width="5" height=".8" fill="${L}" fill-opacity=".8"/>`);
+    if (right) strip.push(big ? num(w - F / 2, y - oy + 3, n) : `<rect x="${w - F}" y="${y - oy - 0.4}" width="5" height=".8" fill="${L}" fill-opacity=".8"/>`);
   }
-
-  // the slab's rim: a lit top and left edge, a shaded right edge and a thick bottom lip
-  if (top) out.push(`<rect x="0" y="0" width="${w}" height="1.2" fill="#BFF3DA" fill-opacity=".35"/>`);
-  if (ox === 0) out.push(`<rect x="0" y="0" width="1.2" height="${h}" fill="#BFF3DA" fill-opacity=".22"/>`);
-  if (ox + w >= PW - 0.5) out.push(`<rect x="${w - 1.4}" y="0" width="1.4" height="${h}" fill="#001A13" fill-opacity=".55"/>`);
-  if (bottom) out.push(`<rect x="0" y="${h - 4}" width="${w}" height="4" fill="#00261C"/><rect x="0" y="${h - 4.6}" width="${w}" height=".8" fill="#9FE3C2" fill-opacity=".3"/>`);
+  // the strip's inner edge is a crisp printed line
+  if (top) strip.push(`<rect x="0" y="${F}" width="${w}" height="1.2" fill="${L}" fill-opacity=".9"/>`);
+  if (bottom) strip.push(`<rect x="0" y="${h - F - 1.2}" width="${w}" height="1.2" fill="${L}" fill-opacity=".9"/>`);
+  if (left) strip.push(`<rect x="${F}" y="0" width="1.2" height="${h}" fill="${L}" fill-opacity=".9"/>`);
+  if (right) strip.push(`<rect x="${w - F - 1.2}" y="0" width="1.2" height="${h}" fill="${L}" fill-opacity=".9"/>`);
+  out.push(strip.join(""));
   return out.join("");
 }

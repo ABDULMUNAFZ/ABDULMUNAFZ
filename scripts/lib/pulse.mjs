@@ -2,8 +2,9 @@
 // All motion is CSS or SMIL inside the SVG, so it plays in a README image.
 
 import { T } from "./tile.mjs";
+import { THEME } from "./theme.mjs";
 
-const LV = [
+const lv = () => [
   { f: "#34302C", r: 2.4 },
   { f: "#7A716A", r: 4 },
   { f: "#C4BCB4", r: 4.4 },
@@ -24,6 +25,7 @@ export function pulseGrid(days, variant, { x0 = 60, y0 = 74, pitch = 13.6 } = {}
   const cells = days.map((d, n) => {
     const c = Math.floor((n + first) / 7);
     const r = (n + first) % 7;
+    const LV = lv();
     const L = LV[d.level] ?? LV[0];
     return { ...d, c, r, x: +(x0 + c * pitch + pitch / 2).toFixed(1), y: +(y0 + r * pitch + pitch / 2).toFixed(1), L };
   });
@@ -50,6 +52,8 @@ export function pulseGrid(days, variant, { x0 = 60, y0 = 74, pitch = 13.6 } = {}
 
   if (variant === "comet") {
     const D = 16;
+    const off = "#5A524C";
+    const head = "#FFE2D6";
     const order = [...cells].sort((a, b) => a.c - b.c || (a.c % 2 ? b.r - a.r : a.r - b.r));
     const n = order.length;
     const path = "M" + order.map((k) => `${k.x} ${k.y}`).join("L");
@@ -58,13 +62,15 @@ export function pulseGrid(days, variant, { x0 = 60, y0 = 74, pitch = 13.6 } = {}
       const a = Math.max(0.0001, t).toFixed(4);
       const b = Math.min(0.9999, t + 0.012).toFixed(4);
       if (k.count > 0) {
-        out.push(`<circle cx="${k.x}" cy="${k.y}" r="${k.L.r}" fill="${k.L.f}"><animate attributeName="fill" dur="${D}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;${a};0.985" values="#5A524C;${k.level >= 3 ? T.accent : "#FF9B73"};#5A524C"/><animate attributeName="r" dur="${D}s" repeatCount="indefinite" keyTimes="0;${a};${b};1" values="${k.L.r * 0.7};${k.L.r * 0.7};${k.L.r * 1.6};${k.L.r}"/></circle>`);
+        out.push(`<circle cx="${k.x}" cy="${k.y}" r="${k.L.r}" fill="${k.L.f}"><animate attributeName="fill" dur="${D}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;${a};0.985" values="${off};${k.level >= 3 ? T.accent : "#FF9B73"};${off}"/><animate attributeName="r" dur="${D}s" repeatCount="indefinite" keyTimes="0;${a};${b};1" values="${k.L.r * 0.7};${k.L.r * 0.7};${k.L.r * 1.6};${k.L.r}"/></circle>`);
       } else out.push(`<circle cx="${k.x}" cy="${k.y}" r="${k.L.r}" fill="${k.L.f}"/>`);
     });
     const trail = [0, 1, 2, 3, 4, 5]
-      .map((k) => `<circle r="${(6 - k * 0.8).toFixed(1)}" fill="${k ? T.accent : "#FFE2D6"}" opacity="${(1 - k * 0.15).toFixed(2)}"><animateMotion dur="${D}s" repeatCount="indefinite" begin="${(-k * 0.09).toFixed(2)}s" path="${path}"/></circle>`)
+      .map((k) => `<circle r="${(6 - k * 0.8).toFixed(1)}" fill="${k ? T.accent : head}" opacity="${(1 - k * 0.15).toFixed(2)}"><animateMotion dur="${D}s" repeatCount="indefinite" begin="${(-k * 0.09).toFixed(2)}s" path="${path}"/></circle>`)
       .join("");
-    out.push(`<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter></defs><g filter="url(#glow)" opacity=".8"><circle r="9" fill="${T.accent}"><animateMotion dur="${D}s" repeatCount="indefinite" path="${path}"/></circle></g>${trail}`);
+    // mat: a soft halo from a radial gradient (no blur filter to repaint every frame)
+    if (THEME === "mat") out.push(`<defs><radialGradient id="halo"><stop offset="0" stop-color="${T.accent}" stop-opacity=".55"/><stop offset="1" stop-color="${T.accent}" stop-opacity="0"/></radialGradient></defs><circle r="16" fill="url(#halo)"><animateMotion dur="${D}s" repeatCount="indefinite" path="${path}"/></circle>${trail}`);
+    else out.push(`<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter></defs><g filter="url(#glow)" opacity=".8"><circle r="9" fill="${T.accent}"><animateMotion dur="${D}s" repeatCount="indefinite" path="${path}"/></circle></g>${trail}`);
   }
 
   if (variant === "drop") {

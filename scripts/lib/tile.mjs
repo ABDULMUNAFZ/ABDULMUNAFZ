@@ -2,23 +2,23 @@
 // Tiles sit edge to edge, so together they read as one continuous panel.
 
 import { readFileSync } from "node:fs";
-import { THEME } from "./theme.mjs";
+import { THEME, INKS } from "./theme.mjs";
 
-export const T = {
-  bg: "#1B1A19",
-  bg2: "#211F1D",
-  line: "#2E2B28",
-  text: "#F4F1EC",
-  muted: "#9A938C",
-  faint: "#6E6862",
-  dim: "#3A3531",
-  accent: "#FF4A1C",
-  accent2: "#FF7A4D",
-  brown: "#6E4527",
+const FONTS = {
   sans: "'Inter','Segoe UI',-apple-system,'Helvetica Neue',Arial,sans-serif",
   mono: "'JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace",
   radius: 20,
 };
+
+/** Current inks. Sections switch them with setInk() before drawing. */
+export const T = { ...INKS.base, ...FONTS, mode: "base" };
+
+/** Switch to the mat theme's inks ("onmat"). The ember theme keeps its own. */
+export function setInk(mode) {
+  if (THEME === "ember") return T;
+  Object.assign(T, INKS[mode], { mode });
+  return T;
+}
 
 export const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -60,14 +60,35 @@ export function tile({ w, h, title, corners = {}, edges = { right: true, bottom:
   const R = T.radius;
   const c = { tl: corners.tl ? R : 0, tr: corners.tr ? R : 0, br: corners.br ? R : 0, bl: corners.bl ? R : 0 };
   const shape = roundedRect(w, h, c);
+  if (THEME === "mat") {
+    // one continuous mat: no per-tile glows or dividers. A tile with its own
+    // colour (the number cards) paints it over the mat; text drawn straight on
+    // the mat gets a thin dark outline (.om) so it reads on the bright green.
+    const plain = bg !== T.bg;
+    const om = plain ? "" : ` class="om"`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">
+<title>${esc(title)}</title>
+<defs><clipPath id="clip"><path d="${shape}"/></clipPath></defs>
+<style>${BASE_CSS}${css}
+text{font-family:${T.sans}}
+.mono{font-family:${T.mono};letter-spacing:.14em;text-transform:uppercase}
+.om text{paint-order:stroke;stroke:#01422B;stroke-opacity:.6;stroke-width:2.6px;stroke-linejoin:round}
+.om .nos text,.om text.nos{stroke:none}
+.om .big{stroke:#01351F;stroke-opacity:.55;stroke-width:1.2px}
+</style>
+<g clip-path="url(#clip)">
+<!--MAT:${matTint}:mat-->
+${plain ? `<rect width="${w}" height="${h}" fill="${bg}"/>` : ""}
+<g${om}>
+${body}
+</g>
+</g>
+</svg>
+`;
+  }
   const glowDef = glow
     ? `<radialGradient id="glow" cx="${glow.cx}" cy="${glow.cy}" r="${glow.r}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${glow.color ?? T.brown}" stop-opacity="${glow.o ?? 0.95}"/><stop offset="0.55" stop-color="${glow.color ?? "#3A2A1E"}" stop-opacity="${(glow.o ?? 0.95) * (glow.color ? 0.25 : 0.55)}"/><stop offset="1" stop-color="${T.bg}" stop-opacity="0"/></radialGradient>`
     : "";
-  // the real-mat theme is one continuous surface: no per-tile glows or dividers
-  if (THEME === "mat") {
-    glow = null;
-    edges = {};
-  }
   const lines = [];
   if (edges.right) lines.push(`<rect x="${w - 1}" y="0" width="1" height="${h}" fill="${T.line}"/>`);
   if (edges.bottom) lines.push(`<rect x="0" y="${h - 1}" width="${w}" height="1" fill="${T.line}"/>`);
@@ -99,10 +120,10 @@ export function pill(x, y, text, { filled = true, h = 30, size = 10.5, color = T
   const w = Math.round(text.length * size * 0.6 + text.length * size * 0.16 + 30);
   const rect = filled
     ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${color}"/>`
-    : `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="${h / 2}" fill="none" stroke="#4A4541"/>`;
+    : `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="${h / 2}" fill="none" stroke="${T.outline}"/>`;
   return {
     w,
-    svg: `${rect}<text x="${x + w / 2}" y="${y + h / 2 + size * 0.36}" text-anchor="middle" class="mono" font-size="${size}" font-weight="700" fill="${filled ? "#1B1A19" : T.text}">${esc(text)}</text>`,
+    svg: `${rect}<text x="${x + w / 2}" y="${y + h / 2 + size * 0.36}" text-anchor="middle" class="mono" font-size="${size}" font-weight="700" fill="${filled ? T.onAccent : T.text}">${esc(text)}</text>`,
   };
 }
 

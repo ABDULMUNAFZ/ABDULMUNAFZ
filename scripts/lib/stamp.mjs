@@ -36,6 +36,13 @@ export const STAMP_CSS = `
 @media (prefers-reduced-motion:reduce){.lift,.sh{opacity:1}}
 `;
 
+/**
+ * Still stamps: the browser draws a still image once, but redraws the whole
+ * card (lighting filters included) on every frame while anything in it moves.
+ * So on the mat the stamps hold still and their link tag stays up.
+ */
+export const STILL_STAMP_CSS = `.fl,.gl{animation:none}.lift,.sh{animation:none;opacity:1}`;
+
 /** Perforated outline as a path: a rectangle with semicircular bites. */
 function perforated(x, y, w, h, p = 11, r = 3.6) {
   const nx = Math.max(2, Math.round(w / p));
