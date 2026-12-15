@@ -182,7 +182,51 @@ ${dotText(l2, { x: 32, y: y2, pitch: p, colors: colorRange(l2, "+ AI", T.accent)
 }
 
 // ---------------------------------------------------------------- app dock
-{
+// Mat theme: two rows of four, each icon with its name and address beside it,
+// so the text stays readable when GitHub shrinks the page on narrow screens.
+if (MAT_THEME) {
+  setInk("onmat");
+  const cols = 4;
+  const w = W / cols;
+  const h = 84;
+  const rows = [P.links.slice(0, cols), P.links.slice(cols)];
+  rows.forEach((links, r) => {
+    row(
+      ...links.map((l, c) => {
+        const ink = l.ink ?? "#FFFFFF";
+        const s = 46;
+        const edge = FRAME + 6;
+        // one dark panel spanning all eight tiles, rounded only at its corners
+        const px0 = c === 0 ? edge : -30;
+        const px1 = c === cols - 1 ? w - edge : w + 30;
+        const py0 = r === 0 ? 12 : -30;
+        const py1 = r === 1 ? h - 12 : h + 30;
+        const top = r === 0 ? 12 : 0;
+        const bottom = r === 1 ? h - 12 : h;
+        const cy = (top + bottom) / 2;
+        const ix = c === 0 ? edge + 14 : 16;
+        const iy = cy - s / 2;
+        const tx = ix + s + 14;
+        const gid = `gl${r}${c}`;
+        const subs = l.sub.map((t, k) => `<text x="${tx}" y="${(l.sub.length > 1 ? cy + 9 : cy + 13) + k * 13}" font-size="11.5" font-weight="500" fill="#BFE6D2">${esc(t)}</text>`).join("");
+        const body = `
+<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+${r === 1 ? `<rect x="${px0}" y="${py0}" width="${px1 - px0}" height="${py1 - py0 + 4}" rx="26" fill="#003322" opacity=".22"/>` : ""}
+<rect x="${px0}" y="${py0}" width="${px1 - px0}" height="${py1 - py0}" rx="26" fill="${T.well}" stroke="${T.wellLine}"/>
+${r === 0 ? `<rect x="${c === 0 ? edge + 14 : 0}" y="${h - 0.5}" width="${c === 0 ? w - edge - 14 : c === cols - 1 ? w - edge - 14 : w}" height="1" fill="${T.wellLine}" opacity=".7"/>` : ""}
+${c > 0 ? `<rect x="0" y="${top + 14}" width="1" height="${bottom - top - 28}" fill="${T.wellLine}" opacity=".7"/>` : ""}
+<rect x="${ix + 1}" y="${iy + 3}" width="${s - 2}" height="${s}" rx="14" fill="#001F15" opacity=".45"/>
+<rect x="${ix}" y="${iy}" width="${s}" height="${s}" rx="14" fill="${l.color}"/>
+<rect x="${ix}" y="${iy}" width="${s}" height="${s}" rx="14" fill="url(#${gid})"/>
+<rect x="${ix + 0.5}" y="${iy + 0.5}" width="${s - 1}" height="${s - 1}" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity=".28"/>
+${linkGlyph(l.glyph, ix + s / 2, cy, ink)}
+<g class="nos"><text x="${tx}" y="${l.sub.length > 1 ? cy - 8 : cy - 4}" class="mono" font-size="12.5" font-weight="800" fill="${T.text}" style="letter-spacing:.08em">${esc(l.label)}</text>${subs}</g>`;
+        const svg = tile({ w, h, title: `${l.label}: ${l.href}`, edges: {}, body });
+        return save(`link-${l.id}.svg`, svg, l.href, `${l.label} — ${l.href.replace(/^mailto:/, "")}`, 100 / cols);
+      }),
+    );
+  });
+} else {
   setInk("onmat");
   const n = P.links.length;
   const w = W / n;
@@ -195,7 +239,10 @@ ${dotText(l2, { x: 32, y: y2, pitch: p, colors: colorRange(l2, "+ AI", T.accent)
       const s = 50;
       const x = w / 2 - s / 2;
       const gid = `gl${i}`;
-      const subs = l.sub.map((t, j) => `<text x="${w / 2}" y="${108 + j * 10}" text-anchor="middle" font-family="${T.mono}" font-size="8" fill="${T.faint}">${esc(t)}</text>`).join("");
+      // on the mat: crisp sans URLs, a touch larger, with no outline (the strip is dark already)
+      const subs = MAT_THEME
+        ? l.sub.map((t, j) => `<text x="${w / 2}" y="${109 + j * 11}" text-anchor="middle" font-size="9" font-weight="500" fill="#BFE6D2">${esc(t)}</text>`).join("")
+        : l.sub.map((t, j) => `<text x="${w / 2}" y="${108 + j * 10}" text-anchor="middle" font-family="${T.mono}" font-size="8" fill="${T.faint}">${esc(t)}</text>`).join("");
       const edge = MAT_THEME ? FRAME + 6 : 12;
       const bx = first ? edge : -30;
       const bw = w - bx + (last ? -edge : 30);
@@ -203,11 +250,13 @@ ${dotText(l2, { x: 32, y: y2, pitch: p, colors: colorRange(l2, "+ AI", T.accent)
 <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
 ${MAT_THEME ? `<rect x="${bx}" y="15" width="${bw}" height="${h - 24}" rx="30" fill="#003322" opacity=".2"/><rect x="${bx}" y="13" width="${bw}" height="${h - 24}" rx="30" fill="#003322" opacity=".14"/>` : ""}
 <rect x="${bx}" y="12" width="${bw}" height="${h - 24}" rx="30" fill="${T.well}" stroke="${T.wellLine}"/>
+${MAT_THEME ? `<rect x="${x + 1}" y="25" width="${s - 2}" height="${s}" rx="15" fill="#001F15" opacity=".45"/>` : ""}
 <rect x="${x}" y="22" width="${s}" height="${s}" rx="15" fill="${l.color}" ${l.id === "email" ? `stroke="#55504B"` : ""}/>
 <rect x="${x}" y="22" width="${s}" height="${s}" rx="15" fill="url(#${gid})"/>
+${MAT_THEME ? `<rect x="${x + 0.5}" y="22.5" width="${s - 1}" height="${s - 1}" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity=".28"/>` : ""}
 ${linkGlyph(l.glyph, w / 2, 47, ink)}
-<text x="${w / 2}" y="94" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="${T.text}">${esc(l.label)}</text>
-${subs}`;
+${MAT_THEME ? `<g class="nos"><text x="${w / 2}" y="93" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="${T.text}">${esc(l.label)}</text>${subs}</g>` : `<text x="${w / 2}" y="94" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="${T.text}">${esc(l.label)}</text>
+${subs}`}`;
       const svg = tile({ w, h, title: `${l.label}: ${l.href}`, edges: { bottom: true }, body });
       return save(`link-${l.id}.svg`, svg, l.href, `${l.label} — ${l.href.replace(/^mailto:/, "")}`, 100 / n);
     }),

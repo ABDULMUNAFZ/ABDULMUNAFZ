@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="105" height="134" viewBox="0 0 105 134" role="img" aria-label="LinkedIn: https://www.linkedin.com/in/abdul-munaf-z-6380a8251/">
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="84" viewBox="0 0 210 84" role="img" aria-label="LinkedIn: https://www.linkedin.com/in/abdul-munaf-z-6380a8251/">
 <title>LinkedIn: https://www.linkedin.com/in/abdul-munaf-z-6380a8251/</title>
-<defs><clipPath id="clip"><path d="M0,0H105V134H0V0Z"/></clipPath></defs>
+<defs><clipPath id="clip"><path d="M0,0H210V84H0V0Z"/></clipPath></defs>
 <style>
 .dt{animation:dtIn .5s ease-out backwards;animation-delay:calc(var(--d) * 18ms)}
 @keyframes dtIn{from{opacity:0}to{opacity:1}}
@@ -23,22 +23,25 @@ text{font-family:'Inter','Segoe UI',-apple-system,'Helvetica Neue',Arial,sans-se
 <linearGradient id="st1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="150" y2="-150" spreadMethod="repeat"><stop offset="0" stop-color="#00573A" stop-opacity=".38"/><stop offset=".22" stop-color="#00573A" stop-opacity="0"/><stop offset=".5" stop-color="#22B886" stop-opacity=".42"/><stop offset=".78" stop-color="#00573A" stop-opacity="0"/><stop offset="1" stop-color="#00573A" stop-opacity=".38"/></linearGradient>
 <linearGradient id="st2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="250" y2="-330" spreadMethod="repeat"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".07"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
 <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="840" y2="0"><stop offset="0" stop-color="#003322" stop-opacity=".28"/><stop offset=".12" stop-color="#003322" stop-opacity="0"/><stop offset=".88" stop-color="#003322" stop-opacity="0"/><stop offset="1" stop-color="#003322" stop-opacity=".28"/></linearGradient>
-<pattern id="grid" x="-90" y="-100" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M0 0V120M0 0H120" stroke="#EFFFF9" stroke-opacity="0.82" stroke-width="1.4"/><path d="M12 0V120M0 12H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M24 0V120M0 24H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M36 0V120M0 36H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M48 0V120M0 48H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M60 0V120M0 60H120" stroke="#EFFFF9" stroke-opacity="0.36" stroke-width="0.7"/><path d="M72 0V120M0 72H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M84 0V120M0 84H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M96 0V120M0 96H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M108 0V120M0 108H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/></pattern>
+<pattern id="grid" x="-60" y="-100" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M0 0V120M0 0H120" stroke="#EFFFF9" stroke-opacity="0.82" stroke-width="1.4"/><path d="M12 0V120M0 12H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M24 0V120M0 24H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M36 0V120M0 36H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M48 0V120M0 48H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M60 0V120M0 60H120" stroke="#EFFFF9" stroke-opacity="0.36" stroke-width="0.7"/><path d="M72 0V120M0 72H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M84 0V120M0 84H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M96 0V120M0 96H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/><path d="M108 0V120M0 108H120" stroke="#EFFFF9" stroke-opacity="0.17" stroke-width="0.45"/></pattern>
 </defs>
-<rect width="105" height="134" fill="#028D61"/>
-<g transform="translate(-210 -340)"><rect x="210" y="340" width="105" height="134" fill="url(#st1)"/><rect x="210" y="340" width="105" height="134" fill="url(#st2)"/><rect x="210" y="340" width="105" height="134" fill="url(#edge)"/></g>
-<rect width="105" height="134" fill="url(#grid)"/><g transform="translate(-210 -340)"><path d="M16 900L916 0" stroke="#EFFFF9" stroke-opacity="0.7" stroke-width="1"/></g>
+<rect width="210" height="84" fill="#028D61"/>
+<g transform="translate(-420 -340)"><rect x="420" y="340" width="210" height="84" fill="url(#st1)"/><rect x="420" y="340" width="210" height="84" fill="url(#st2)"/><rect x="420" y="340" width="210" height="84" fill="url(#edge)"/></g>
+<rect width="210" height="84" fill="url(#grid)"/><g transform="translate(-420 -340)"><path d="M16 900L916 0" stroke="#EFFFF9" stroke-opacity="0.7" stroke-width="1"/></g>
 
 <g class="om">
 
-<defs><linearGradient id="gl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<rect x="-30" y="15" width="165" height="110" rx="30" fill="#003322" opacity=".2"/><rect x="-30" y="13" width="165" height="110" rx="30" fill="#003322" opacity=".14"/>
-<rect x="-30" y="12" width="165" height="110" rx="30" fill="#024A37" stroke="#2C7C63"/>
-<rect x="27.5" y="22" width="50" height="50" rx="15" fill="#0A66C2" />
-<rect x="27.5" y="22" width="50" height="50" rx="15" fill="url(#gl2)"/>
-<g transform="translate(41.5 36) scale(0.9166666666666666)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#FFFFFF"/></g>
-<text x="52.5" y="94" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#F7F4E6">LinkedIn</text>
-<text x="52.5" y="108" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace" font-size="8" fill="#C2E3D2">abdul-munaf-z</text>
+<defs><linearGradient id="gl02" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+
+<rect x="-30" y="12" width="270" height="102" rx="26" fill="#024A37" stroke="#2C7C63"/>
+<rect x="0" y="83.5" width="210" height="1" fill="#2C7C63" opacity=".7"/>
+<rect x="0" y="26" width="1" height="44" fill="#2C7C63" opacity=".7"/>
+<rect x="17" y="28" width="44" height="46" rx="14" fill="#001F15" opacity=".45"/>
+<rect x="16" y="25" width="46" height="46" rx="14" fill="#0A66C2"/>
+<rect x="16" y="25" width="46" height="46" rx="14" fill="url(#gl02)"/>
+<rect x="16.5" y="25.5" width="45" height="45" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity=".28"/>
+<g transform="translate(28 37) scale(0.9166666666666666)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#FFFFFF"/></g>
+<g class="nos"><text x="76" y="44" class="mono" font-size="12.5" font-weight="800" fill="#F7F4E6" style="letter-spacing:.08em">LinkedIn</text><text x="76" y="61" font-size="11.5" font-weight="500" fill="#BFE6D2">abdul-munaf-z</text></g>
 </g>
 </g>
 </svg>
